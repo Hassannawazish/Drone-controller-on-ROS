@@ -9,3 +9,5 @@ The paper develops a sliding mode controller for a quadrotor with the goal of ac
 
 
  SMC design is straightforward to implement because it can be viewed as a PD controller augmented with a robust switching/boundary-layer term, yet it offers improved disturbance rejection in the nonlinear quadrotor setting.
+
+ We decided to control the drone using the similar technique and do the simulation on ROS1.
