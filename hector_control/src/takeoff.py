@@ -9,47 +9,32 @@ from geometry_msgs.msg import PoseStamped
 from std_msgs.msg import Empty
 import tf.transformations as tf
 
-# ==============================
-# Global variables
-# ==============================
 x_current = 0.0
 y_current = 0.0
 z_current = 0.0
 yaw_current = 0.0
 
-# For logging
 actual_x = []
 actual_y = []
 desired_x = []
 desired_y = []
 time_list = []
 
-# Trajectory end time (seconds)
 TRAJ_DURATION = 40.0    # Adjust speed/length of the 8-shape
 
-# Gains
 Kp = 1.0
 Kd = 0.1
 
-# For derivative calculation
 prev_ex = 0.0
 prev_ey = 0.0
 prev_time = None
 
-
-# ==============================
-# Motor enable
-# ==============================
 def enable_motors():
     pub = rospy.Publisher("/enable_motors", Empty, queue_size=1)
     rospy.sleep(1.0)
     pub.publish(Empty())
     rospy.loginfo("[MOTORS] Motors enabled.")
 
-
-# ==============================
-# Odometry callback
-# ==============================
 def odom_callback(msg):
     global x_current, y_current, z_current, yaw_current
 
@@ -61,10 +46,6 @@ def odom_callback(msg):
     q = [quat.x, quat.y, quat.z, quat.w]
     _, _, yaw_current = tf.euler_from_quaternion(q)
 
-
-# ==============================
-# Main 8-shape trajectory function
-# ==============================
 def drone_figure_eight(A, B, omega, height):
 
     rospy.init_node("hector_drone_figure8")
@@ -114,16 +95,13 @@ def drone_figure_eight(A, B, omega, height):
         prev_ex, prev_ey = ex, ey
         prev_time = t
 
-        # PD control
         cx = x_t + Kp * ex + Kd * dex
         cy = y_t + Kp * ey + Kd * dey
         cz = z_t
 
-        # Log actual points
         actual_x.append(x_current)
         actual_y.append(y_current)
 
-        # Publish position setpoint
         pose = PoseStamped()
         pose.header.stamp = rospy.Time.now()
         pose.header.frame_id = "world"
@@ -141,20 +119,11 @@ def drone_figure_eight(A, B, omega, height):
 
         rate.sleep()
 
-    # After finishing trajectory, stop publishing
     rospy.loginfo("[STOP] Holding position.")
 
     save_and_plot()
 
-
-# ==============================
-# Save CSV + Plot trajectory
-# ==============================
 def save_and_plot():
-
-    # -------------------------
-    # SAVE CSV
-    # -------------------------
     csv_path = "/home/roboticslab/drone_8shape_log.csv"
     with open(csv_path, "w") as f:
         writer = csv.writer(f)
@@ -164,9 +133,6 @@ def save_and_plot():
 
     rospy.loginfo(f"[CSV] Saved trajectory log to: {csv_path}")
 
-    # -------------------------
-    # PLOT
-    # -------------------------
     plt.figure(figsize=(8, 6))
     plt.plot(actual_x, actual_y, label="Actual Trajectory", linewidth=2)
     plt.plot(desired_x, desired_y, '--', label="Desired 8-Shape", linewidth=2)
@@ -179,17 +145,13 @@ def save_and_plot():
     plt.axis("equal")
     plt.show()
 
-
-# ==============================
-# Main
-# ==============================
 if __name__ == "__main__":
     try:
         drone_figure_eight(
-            A=2.0,      # X amplitude
-            B=1.5,      # Y amplitude
-            omega=0.4,  # Speed of movement
-            height=1.5  # Drone altitude
+            A=2.0,      
+            B=1.5,     
+            omega=0.4,  
+            height=1.5  
         )
     except rospy.ROSInterruptException:
         pass
