@@ -275,6 +275,7 @@ python3 takeoff_up_land.py
 AFter testing we tried to use the SMC based control. But it couldnt worked very well. But it worked.
 It is shown in the video given below.
 
+[![Watch the video](https://img.youtube.com/vi/dmvj9D09hdg/maxresdefault.jpg)](https://youtu.be/dmvj9D09hdg)
 
 ## References
 
