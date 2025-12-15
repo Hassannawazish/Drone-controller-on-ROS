@@ -1,3 +1,62 @@
+
+
+
+## Project Overview
+
+The project the based on a research paper in which the Sliding Mode Control in implemented. The paper develops a sliding mode controller for a quadrotor with the goal of achieving robust altitude and attitude tracking even when disturbances are present. The used quadrotors are nonlinear, unstable, and sensitive to uncertainties, which motivates using SMC instead of relying only on PID/LQR/fuzzy methods. They present the standard 12-state model with translational and rotational dynamics, where the four inputs 𝑈1,𝑈2,𝑈3,𝑈4 correspond to total thrust and the moments that shape roll, pitch, and yaw. They also relate these inputs to the rotor speeds Ω1 to Ω4, clarifying how thrust are physically generated. 
+ SMC design is straightforward to implement because it can be viewed as a PD controller augmented with a robust switching/boundary-layer term, yet it offers improved disturbance rejection in the nonlinear quadrotor setting.
+
+---
+
+## Table of Contents
+
+1. [Introduction](#introduction)
+2. [Workflow](#workflow)
+   - Control Workflow
+   - Hector Drone Topics
+   - 8 Shape Trajectory Follower
+   - Gazebo Simulation
+3. [Implementation](#implementation)
+4. [Results](#results)
+5. [Mathematics](#mathematics)
+6. [References](#references)
+
+---
+
+## 1. Introduction
+
+The goal of this project is to understand the Sliding Mode Control, Drone Simulations and hardware testing of the Robot which is valueable for robots to work in robost environment.
+
+---
+
+## Workflow
+
+### 2.a Control Workflow
+
+In Drone we have 
+![Image description](data/drone.jpeg)
+
+
+
+### 2.b Hectro Drone Topics
+For the calibration and testing we have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
+![Image description](data/calibration.png)
+```bash
+$ mkdir catkin
+```
+
+ We decided to control the drone using the similar technique and do the simulation on ROS1.
+
+### 3.c Afinity or 8 Shape Trajectory Follower
+![Image description](data/trajectory.jpeg)
+
+### 3.d Gazebo Simulation
+The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
+
+[![Watch the video](https://img.youtube.com/vi/PubKzWkVMsU/maxresdefault.jpg)](https://youtu.be/PubKzWkVMsU)
+
+
+
 # Sliding Mode Control for Drone using ROS1
 
 We developed a ROS-based Python node to control a simulated Hector quadrotor and make it follow a smooth Trajectory shape as eight (8-shaped) trajectory. The trajectory tracking is achieved using a Sliding Mode Controller (SMC) implemented in the outer position control loop. At each control iteration, the desired position of the quadrotor along the predefined 8-shaped path is computed and compared with the actual position obtained from odometry. Based on this comparison, a corrected position setpoint is generated and published, forcing the quadrotor to converge back to the desired trajectory.
@@ -58,59 +117,4 @@ This ensures that the quadrotor follows the trajectory without rotating its head
 
 
 During execution, both the desired and actual x–𝑦 positions are logged along with their corresponding time stamps. Once the trajectory duration is reached, the controller stops sending new setpoints, and the logged data is saved to a CSV file. Finally, the actual trajectory is plotted against the desired Trajectory shape as eight path using equal axis scaling. A close overlap between the two trajectories indicates good tracking accuracy and reduced steady-state error, demonstrating the effectiveness of the proposed sliding mode control approach.
-
-
-## Project Overview
-
-The project the based on a research paper in which the Sliding Mode Control in implemented. The paper develops a sliding mode controller for a quadrotor with the goal of achieving robust altitude and attitude tracking even when disturbances are present. The used quadrotors are nonlinear, unstable, and sensitive to uncertainties, which motivates using SMC instead of relying only on PID/LQR/fuzzy methods. They present the standard 12-state model with translational and rotational dynamics, where the four inputs 𝑈1,𝑈2,𝑈3,𝑈4 correspond to total thrust and the moments that shape roll, pitch, and yaw. They also relate these inputs to the rotor speeds Ω1 to Ω4, clarifying how thrust are physically generated. 
- SMC design is straightforward to implement because it can be viewed as a PD controller augmented with a robust switching/boundary-layer term, yet it offers improved disturbance rejection in the nonlinear quadrotor setting.
-
----
-
-## Table of Contents
-
-1. [Introduction](#introduction)
-2. [Workflow](#workflow)
-   - Control Workflow
-   - Hector Drone Topics
-   - 8 Shape Trajectory Follower
-   - Gazebo Simulation
-3. [Implementation](#implementation)
-4. [Results](#results)
-5. [Mathematics](#mathematics)
-6. [References](#references)
-
----
-
-## 1. Introduction
-
-The goal of this project is to understand the Sliding Mode Control, Drone Simulations and hardware testing of the Robot which is valueable for robots to work in robost environment.
-
----
-
-## Workflow
-
-### 2.a Control Workflow
-
-In Drone we have 
-![Image description](data/drone.jpeg)
-
-
-
-### 2.b Hectro Drone Topics
-For the calibration and testing we have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
-![Image description](data/calibration.png)
-```bash
-$ mkdir catkin
-```
-
- We decided to control the drone using the similar technique and do the simulation on ROS1.
-
-### 3.c Afinity or 8 Shape Trajectory Follower
-![Image description](data/trajectory.jpeg)
-
-### 3.d Gazebo Simulation
-The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
-
-[![Watch the video](https://img.youtube.com/vi/PubKzWkVMsU/maxresdefault.jpg)](https://youtu.be/PubKzWkVMsU)
 
