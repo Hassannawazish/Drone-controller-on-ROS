@@ -224,8 +224,6 @@ And gives the results given below.
 
 ![Image description](data/plot_xy.png)
 
-![Image description](data/plot_xy.png)
-
 
 ## Gazebo_Simulation
 ### 3. Gazebo Simulation
