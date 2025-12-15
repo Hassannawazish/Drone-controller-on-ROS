@@ -85,12 +85,14 @@ h is the constant flight altitude. The factor 2ω in the y-direction causes the 
 x, resulting in a sideways Trajectory shape as eight shape.
 
 The desired velocities are obtained analytically by differentiating the position equations:
-              x˙d​(t)=Aωcos(ωt)
-              y˙​d​(t)=2Bωcos(2ωt)
-              z˙d​(t)=0
+
+                       x˙d​(t)=Aωcos(ωt)
+                       y˙​d​(t)=2Bωcos(2ωt)
+                       z˙d​(t)=0
 
 The position error and velocity error are defined as:
-             e=xd​−x,e˙=x˙d​−x˙
+
+                      e=xd​−x,e˙=x˙d​−x˙
 
 with similar expressions for the y and z axes, Using these errors, the sliding surface for each axis is defined as:
              s=e˙+λe
