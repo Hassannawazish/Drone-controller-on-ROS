@@ -80,7 +80,7 @@ The desired trajectory is defined as a Trajectory shape as eight path in the hor
                zd​(t)=h
 
 where 
-𝐴 and B are the trajectory amplitudes in the x and directions, respectively, ω is the angular frequency controlling the speed of motion, and 
+𝐴 and B are the trajectory amplitudes in the x and y directions, respectively, ω is the angular frequency controlling the speed of motion, and 
 h is the constant flight altitude. The factor 2ω in the y-direction causes the quadrotor to complete two oscillations in y for every one oscillation in 
 x, resulting in a sideways Trajectory shape as eight shape.
 
