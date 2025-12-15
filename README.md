@@ -22,7 +22,7 @@ The project the based on a research paper in which the Sliding Mode Control in i
 
 ---
 
-## Introduction
+## 1. Introduction
 
 The goal of this project is to understand the Sliding Mode Control, Drone Simulations and hardware testing of the Robot which is valueable for robots to work in robost environment.
 
@@ -30,20 +30,27 @@ The goal of this project is to understand the Sliding Mode Control, Drone Simula
 
 ## Workflow
 
-### 1. Control Workflow
+### 2.a Control Workflow
 
 In Drone we have 
 ![Image description](data/drone.jpeg)
 
 
 
-### 2. Hectro Drone Topics
+### 2.b Hectro Drone Topics
 For the calibration and testing we have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
 ![Image description](data/calibration.png)
 ```bash
 $ mkdir catkin
 ```
 
-![Image description](data/drone.jpeg)
-
  We decided to control the drone using the similar technique and do the simulation on ROS1.
+
+### 3.c Afinity or 8 Shape Trajectory Follower
+![Image description](data/trajectory.jpeg)
+
+### 3.d Gazebo Simulation
+The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
+
+[![Watch the video](https://img.youtube.com/vi/PubKzWkVMsU/maxresdefault.jpg)](https://youtu.be/PubKzWkVMsU)
+
