@@ -33,31 +33,7 @@ The goal of this project is to understand the Sliding Mode Control, Drone Simula
 
 ### 2.a Control Workflow
 
-In Drone we have 
-![Image description](data/drone.jpeg)
-
-
-
-### 2.b Hectro Drone Topics
-For the calibration and testing we have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
-![Image description](data/calibration.png)
-```bash
-$ mkdir catkin
-```
-
- We decided to control the drone using the similar technique and do the simulation on ROS1.
-
-### 3.c Afinity or 8 Shape Trajectory Follower
-![Image description](data/trajectory.jpeg)
-
-### 3.d Gazebo Simulation
-The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
-
-[![Watch the video](https://img.youtube.com/vi/PubKzWkVMsU/maxresdefault.jpg)](https://youtu.be/PubKzWkVMsU)
-
-
-
-# Sliding Mode Control for Drone using ROS1
+    # Sliding Mode Control for Drone using ROS1
 
 We developed a ROS-based Python node to control a simulated Hector quadrotor and make it follow a smooth Trajectory shape as eight (8-shaped) trajectory. The trajectory tracking is achieved using a Sliding Mode Controller (SMC) implemented in the outer position control loop. At each control iteration, the desired position of the quadrotor along the predefined 8-shaped path is computed and compared with the actual position obtained from odometry. Based on this comparison, a corrected position setpoint is generated and published, forcing the quadrotor to converge back to the desired trajectory.
 
@@ -120,4 +96,30 @@ This ensures that the quadrotor follows the trajectory without rotating its head
 
 
 During execution, both the desired and actual x–𝑦 positions are logged along with their corresponding time stamps. Once the trajectory duration is reached, the controller stops sending new setpoints, and the logged data is saved to a CSV file. Finally, the actual trajectory is plotted against the desired Trajectory shape as eight path using equal axis scaling. A close overlap between the two trajectories indicates good tracking accuracy and reduced steady-state error, demonstrating the effectiveness of the proposed sliding mode control approach.
+
+In Drone we have 
+![Image description](data/drone.jpeg)
+
+
+
+### 2.b Hectro Drone Topics
+For the calibration and testing we have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
+![Image description](data/calibration.png)
+```bash
+$ mkdir catkin
+```
+
+ We decided to control the drone using the similar technique and do the simulation on ROS1.
+
+### 3.c Afinity or 8 Shape Trajectory Follower
+![Image description](data/trajectory.jpeg)
+
+### 3.d Gazebo Simulation
+The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
+
+[![Watch the video](https://img.youtube.com/vi/PubKzWkVMsU/maxresdefault.jpg)](https://youtu.be/PubKzWkVMsU)
+
+
+
+
 
