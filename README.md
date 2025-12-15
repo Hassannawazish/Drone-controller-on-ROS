@@ -15,10 +15,11 @@ The project the based on a research paper in which the Sliding Mode Control in i
    - Control Workflow
    - Hector Drone Topics
    - 8 Shape Trajectory Follower
-   - Gazebo Simulation
-3. [Implementation](#implementation)
-4. [Results](#results)
-5. [Mathematics](#mathematics)
+3. [Gazebo Simulation](#Gazebo_Simulation)
+4. Hardware Implementation using Parrot AR Drone(#Hardware)
+   - Communication with AR drone.
+   - AR drone test flight. 
+   - Trajectory Following using AR drone
 6. [References](#references)
 
 ---
@@ -225,12 +226,64 @@ And gives the results given below.
 
 ![Image description](data/plot_xy.png)
 
-### 3.d Gazebo Simulation
+
+## Gazebo_Simulation
+### 3. Gazebo Simulation
 The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
 
 [![Watch the video](https://img.youtube.com/vi/PubKzWkVMsU/maxresdefault.jpg)](https://youtu.be/PubKzWkVMsU)
 
+## Hardware
+We have used AR drone because it will available in our LAB.
+## Hardware Implementation using Parrot AR Drone
+### 4.a Communication with AR drone
+
+**Hardware Required**
+
+Parrot AR.Drone (1.0 or 2.0) + battery (charged) + charger.
+
+A laptop with a 2.4 GHz Wi-Fi adapter (AR.Drone uses Wi-Fi).
+
+A clear indoor space (or outdoor only where legal), flat takeoff surface
+
+Strongly recommended: prop guards, eye protection, keep people/pets away
+
+**Connect your PC to the drone Wi-Fi**
+
+Power ON the drone.
+
+On your PC, connect to the drone’s Wi-Fi (often like ardrone2_xxxx).
+
+Verify connection
+
+```bash
+ping -c 3 192.168.1.1
+```
+### 4.b AR drone test flight
+
+Install the library for AR 
+
+```bash
+python3 -m venv ardrone_venv
+source ardrone_venv/bin/activate
+pip install pyardrone
+```
+After that we used Python script: take off, go up a bit, hover, land.
+
+```bash
+python3 takeoff_up_land.py
+```
+### 4.c Trajectory Following using AR drone
+AFter testing we tried to use the SMC based control. But it couldnt worked very well. But it worked.
+It is shown in the video given below.
 
 
+## References
 
+[1] [https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html](https://en.wikipedia.org/wiki/Parrot_AR.Drone)
 
+[2] https://rcdrone.top/blogs/articles/complete-guide-to-drone-remote-controllers-terminology-protocols-frequencies-channel-mapping-and-practical-recommendations-2025-edition
+
+[3] https://www.flyeye.io/drone-technology-flight-control-systems/
+
+[4] [https://opencv.org/](https://www.hectodrone.dk/)
