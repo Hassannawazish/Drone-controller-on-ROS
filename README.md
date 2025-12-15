@@ -97,6 +97,9 @@ This ensures that the quadrotor follows the trajectory without rotating its head
 
 During execution, both the desired and actual x–𝑦 positions are logged along with their corresponding time stamps. Once the trajectory duration is reached, the controller stops sending new setpoints, and the logged data is saved to a CSV file. Finally, the actual trajectory is plotted against the desired Trajectory shape as eight path using equal axis scaling. A close overlap between the two trajectories indicates good tracking accuracy and reduced steady-state error, demonstrating the effectiveness of the proposed sliding mode control approach.
 
+The code workflow is given in image below,
+
+![Image description](data/block.jpg)
 
 ### 2.b Hector Drone Installation and Topics
 We decided to control the drone using the similar technique and do the simulation on ROS1.
@@ -207,9 +210,20 @@ $ source ~/catkin_ws/devel/setup.bash
 $ rosservice call /enable_motors true
 $ rosrun hector_drone takeoff.py
 ```
-It will run the SMC based drone controller script. And gives the results given below.
+It will run the SMC based drone controller script. It will generate a CSV file of ODOM data and yaw/pitch/roll as well available here data/drone_8shape_log_smc.csv
+And gives the results given below.
 
 ![Image description](data/trajectory.jpeg)
+
+![Image description](data/plot_errors.png)
+
+![Image description](data/plot_position_time.png)
+
+![Image description](data/plot_sliding_surfaces.png)
+
+![Image description](data/plot_xy.png)
+
+![Image description](data/plot_xy.png)
 
 ### 3.d Gazebo Simulation
 The drone works well in gazeebo and followed the make the trajectory succesfully. As shown below in the video.
