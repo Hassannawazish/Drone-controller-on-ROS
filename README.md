@@ -33,7 +33,7 @@ The goal of this project is to understand the Sliding Mode Control, Drone Simula
 
 ### 2.a Control Workflow
 
-#Sliding Mode Control for Drone using ROS1
+# Sliding Mode Control for Drone using ROS1
 
 We developed a ROS-based Python node to control a simulated Hector quadrotor and make it follow a smooth Trajectory shape as eight (8-shaped) trajectory. The trajectory tracking is achieved using a Sliding Mode Controller (SMC) implemented in the outer position control loop. At each control iteration, the desired position of the quadrotor along the predefined 8-shaped path is computed and compared with the actual position obtained from odometry. Based on this comparison, a corrected position setpoint is generated and published, forcing the quadrotor to converge back to the desired trajectory.
 
