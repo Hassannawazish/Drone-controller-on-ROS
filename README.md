@@ -97,21 +97,118 @@ This ensures that the quadrotor follows the trajectory without rotating its head
 
 During execution, both the desired and actual x–𝑦 positions are logged along with their corresponding time stamps. Once the trajectory duration is reached, the controller stops sending new setpoints, and the logged data is saved to a CSV file. Finally, the actual trajectory is plotted against the desired Trajectory shape as eight path using equal axis scaling. A close overlap between the two trajectories indicates good tracking accuracy and reduced steady-state error, demonstrating the effectiveness of the proposed sliding mode control approach.
 
-In Drone we have 
-![Image description](data/drone.jpeg)
 
+### 2.b Hector Drone Installation and Topics
+We decided to control the drone using the similar technique and do the simulation on ROS1.
+For the testing we already have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
 
-
-### 2.b Hectro Drone Topics
-For the calibration and testing we have used Hector Drone Package. First downloaded and built the package and installed the dependencies using commands given below.
-![Image description](data/calibration.png)
 ```bash
-$ mkdir catkin
+$ cd ~/catkin_ws/src
+$ git clone https://github.com/tu-darmstadt-ros-pkg/hector_quadrotor.git
+$ catkin_make
+$ source install/setup.bash
 ```
+Install Dependencies according to the ubuntu version here is an example below
 
- We decided to control the drone using the similar technique and do the simulation on ROS1.
+```bash
+$ sudo apt install ros-humble-xacro ros-humble-joint-state-publisher-gui ros-humble-gazebo-ros-pkgs ros-humble-gazebo-ros2-control ros-humble-rviz2 ros-humble-teleop-twist-keyboard 
+```
+For testing and doing simulation scripts we need to know about the topcis published by the hector drone so we can use then for our ROS NODE.
+
+Using ros topic list command we can see the topics. As given below,
+
+action/landing/cancel 
+/action/landing/feedback 
+/action/landing/goal 
+/action/landing/result 
+/action/landing/status 
+/action/pose/cancel 
+/action/pose/feedback 
+/action/pose/goal 
+/action/pose/result 
+/action/pose/status 
+/action/takeoff/cancel 
+/action/takeoff/feedback 
+/action/takeoff/goal 
+/action/takeoff/result 
+/action/takeoff/status 
+/aerodynamics/wrench 
+/altimeter 
+/altimeter/parameter_descriptions 
+/altimeter/parameter_updates 
+/clicked_point 
+/clock 
+/cmd_vel 
+/command/attitude 
+/command/motor 
+/command/pose 
+/command/pose_marker 
+/command/thrust 
+/command/twist 
+/command/twist_limit 
+/command/wrench 
+/command/yawrate 
+/controller/attitude/pitch/parameter_descriptions 
+/controller/attitude/pitch/parameter_updates 
+/controller/attitude/pitch/state 
+/controller/attitude/roll/parameter_descriptions 
+/controller/attitude/roll/parameter_updates 
+/controller/attitude/roll/state 
+/controller/attitude/yawrate/parameter_descriptions 
+/controller/attitude/yawrate/parameter_updates 
+/controller/attitude/yawrate/state 
+/controller/position/x/parameter_descriptions 
+/controller/position/x/parameter_updates 
+/controller/position/y/parameter_descriptions 
+/controller/position/y/parameter_updates 
+/controller/position/yaw/parameter_descriptions 
+/controller/position/yaw/parameter_updates 
+/controller/position/z/parameter_descriptions 
+/controller/position/z/parameter_updates 
+/controller/velocity/x/parameter_descriptions 
+/controller/velocity/x/parameter_updates 
+/controller/velocity/x/state 
+/controller/velocity/y/parameter_descriptions 
+/controller/velocity/y/parameter_updates 
+/controller/velocity/y/state 
+/controller/velocity/z/parameter_descriptions 
+/controller/velocity/z/parameter_updates 
+/controller/velocity/z/state /diagnostics 
+/estop /fix /fix/position/parameter_descriptions 
+/fix/position/parameter_updates 
+/fix/status/parameter_descriptions 
+/fix/status/parameter_updates 
+/fix/velocity/parameter_descriptions 
+/fix/velocity/parameter_updates 
+/fix_velocity /front_cam/camera/camera_info /front_cam/camera/image /front_cam/camera/image/compressed /front_cam/camera/image/compressed/parameter_descriptions /front_cam/camera/image/compressed/parameter_updates /front_cam/camera/image/compressedDepth /front_cam/camera/image/compressedDepth/parameter_descriptions /front_cam/camera/image/compressedDepth/parameter_updates /front_cam/camera/image/theora /front_cam/camera/image/theora/parameter_descriptions /front_cam/camera/image/theora/parameter_updates /front_cam/parameter_descriptions /front_cam/parameter_updates /gazebo/link_states /gazebo/model_states /gazebo/parameter_descriptions /gazebo/parameter_updates /gazebo/performance_metrics /gazebo/set_link_state /gazebo/set_model_state /ground_truth/state /ground_truth_to_tf/euler /ground_truth_to_tf/pose /initialpose /joint_states /joy /joy/set_feedback /magnetic /magnetic/parameter_descriptions /magnetic/parameter_updates /map /map_updates /move_base_simple/goal /pressure_height /raw_imu /raw_imu/accel/parameter_descriptions /raw_imu/accel/parameter_updates /raw_imu/bias /raw_imu/rate/parameter_descriptions /raw_imu/rate/parameter_updates /raw_imu/yaw/parameter_descriptions /raw_imu/yaw/parameter_updates /rosout /rosout_agg /scan /sonar_height /sonar_height/parameter_descriptions /sonar_height/parameter_updates /tf /tf_static /trajectory /wind
+
 
 ### 3.c Afinity or 8 Shape Trajectory Follower
+
+After installation the Hector Drone Repository we have to open the Gazeebo and visualize the drone into the simulation environment. For that we have to open multiple terminals.
+
+#### Terminal 1
+
+```bash
+$ catkin_make
+$ source ~/catkin_ws/devel/setup.bash
+$ roslaunch hector_quadrotor_demo indoor_slam_gazebo.launch
+```
+
+This command will launch the gazebo and RVIZ both and you would be able to the drone at the ground in Gazebo environment.
+In Gazeebo we have 
+
+![Image description](data/drone.jpeg)
+
+#### Terminal 2
+
+```bash
+$ source ~/catkin_ws/devel/setup.bash
+$ rosservice call /enable_motors true
+$ rosrun hector_drone takeoff.py
+```
+It will run the SMC based drone controller script. And gives the results given below.
+
 ![Image description](data/trajectory.jpeg)
 
 ### 3.d Gazebo Simulation
